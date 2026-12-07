@@ -148,7 +148,7 @@ impl PdfCraftApp {
         let mark = if dirty { " •" } else { "" };
         let titled = |name: Option<String>| {
             name.or_else(|| self.combine_showing().then(|| tl!("Combine files").to_owned()))
-                .map_or_else(|| "PdfCraft".to_owned(), |name| format!("{name}{mark} — PdfCraft"))
+                .map_or_else(|| "Broche PDF".to_owned(), |name| format!("{name}{mark} — Broche PDF"))
         };
         let title = titled(front.and_then(|i| crate::canvas::tab_label(self, i)));
         // The web page's title is what an embedding host reads to tell which file opened, so it
@@ -332,8 +332,8 @@ impl PdfCraftApp {
             recent_colours: Default::default(),
             colour_picks: Default::default(),
             hotbar: Default::default(),
-            // A fresh install follows the desktop's appearance (#1248); saved settings override.
-            theme_preference: craft::theme::ModeChoice::System,
+            // Broche PDF: fresh installs start Dark; saved settings override.
+            theme_preference: craft::theme::ModeChoice::Dark,
             suite: craft::theme_store::SuiteClient::memory(),
             reading_colors: Default::default(),
             show_page_edge_shadows: true,

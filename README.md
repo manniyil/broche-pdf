@@ -1,3 +1,15 @@
+# Broche PDF
+
+Broche PDF is a personal fork of **PdfCraft** (https://github.com/storytold/printcraft),
+the open-source PDF workbench by the ArtCraft Team and the PdfCraft contributors.
+All credit for the engine and the interface goes upstream. Broche PDF changes the name,
+icon and default theme, and builds for Windows only.
+
+Licenses: MIT OR Apache-2.0, same as upstream (see `LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE`).
+"ArtCraft" and "PdfCraft" names and logos are trademarks of their owners and are not used by this app.
+
+---
+
 <p align="center">
   <a href="https://getartcraft.com/">
     <picture>

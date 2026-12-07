@@ -113,7 +113,7 @@ fn title_bar(app: &mut PdfCraftApp, ui: &mut egui::Ui) {
                 Button::command("help.discord")
                     .label("Discord")
                     .icon(IconId::new("messages-square"))
-                    .tooltip(tl!("Join the ArtCraft Discord"))
+                    .tooltip(tl!("Based on PdfCraft (upstream)"))
                     .show(ui);
             }
             IconButton::command(IconId::new("circle-help"), "help.shortcuts").show(ui);

@@ -1,0 +1,54 @@
+name: Broche PDF release (Windows x64)
+
+on:
+  push:
+    branches: [release]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows-x64:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust (MSVC)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: stable
+          targets: x86_64-pc-windows-msvc
+
+      - name: Install WiX v5
+        run: dotnet tool install --global wix --version 5.0.2
+
+      - name: Read version
+        shell: pwsh
+        run: |
+          $v = (Select-String -Path Cargo.toml -Pattern '^version\s*=\s*"([^"]+)"' | Select-Object -First 1).Matches.Groups[1].Value
+          "PDFCRAFT_VERSION=$v" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+      - name: Build and package (MSI + portable zip)
+        shell: pwsh
+        run: packaging/windows/package.ps1 -Arch x64
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: broche-pdf-windows-x64
+          path: |
+            dist/release/*.msi
+            dist/release/*-portable.zip
+          if-no-files-found: error
+
+      - name: Draft release
+        if: github.ref == 'refs/heads/release'
+        uses: softprops/action-gh-release@v2
+        with:
+          draft: true
+          tag_name: v${{ env.PDFCRAFT_VERSION }}
+          name: Broche PDF v${{ env.PDFCRAFT_VERSION }}
+          files: |
+            dist/release/*.msi
+            dist/release/*-portable.zip

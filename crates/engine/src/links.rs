@@ -1,5 +1,5 @@
-//! Where PdfCraft and the ArtCraft community live on the web. One table, so the Help menu, the
-//! About dialog, the home screen, the CLI and the README agree.
+//! Broche PDF: Help/About links. They point upstream to PdfCraft, the project this app
+//! forks, as credit. One table, so the Help menu, About dialog, home screen and CLI agree.
 
 use icu_properties::props::Script;
 use std::path::{Path, PathBuf};
@@ -24,11 +24,12 @@ pub struct Link {
 
 /// In the order they are shown. Discord comes first: it is where people get help fastest.
 pub const LINKS: &[Link] = &[
-    Link { command: "help.discord", label: "Join the ArtCraft Discord", url: DISCORD, icon: "messages-square" },
+    Link { command: "help.discord", label: "Based on PdfCraft (upstream source)", url: GITHUB, icon: "code-xml" },
     Link { command: "help.app_page", label: "PdfCraft web page", url: APP_PAGE, icon: "globe" },
-    Link { command: "help.github", label: "PdfCraft on GitHub", url: GITHUB, icon: "code-xml" },
-    Link { command: "help.website", label: "ArtCraft website", url: WEBSITE, icon: "open" },
+    Link { command: "help.github", label: "PdfCraft on GitHub", url: GITHUB, icon: "open" },
+    Link { command: "help.website", label: "ArtCraft (PdfCraft's makers)", url: WEBSITE, icon: "open" },
 ];
+
 
 pub fn for_command(id: &str) -> Option<&'static Link> {
     LINKS.iter().find(|l| l.command == id)
