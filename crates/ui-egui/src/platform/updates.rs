@@ -12,24 +12,21 @@ use craft::update::updater::{Action, Status};
 
 use crate::PdfCraftApp;
 
-/// Where every PdfCraft release is listed.
-pub const RELEASES_PAGE: &str = "https://github.com/storytold/pdfcraft/releases";
+/// Where every Broche PDF release is listed.
+pub const RELEASES_PAGE: &str = "https://github.com/manniyil/broche-pdf/releases";
 
 impl PdfCraftApp {
     /// Whether the app asks for a newer release on its first frame (off until the desktop app turns it on).
+    /// The fork has no update source: no check runs at start, whoever asks.
     #[cfg(not(target_arch = "wasm32"))]
-    pub fn set_startup_update_check(&mut self, on: bool) {
-        self.startup_check = on;
+    pub fn set_startup_update_check(&mut self, _on: bool) {
+        self.startup_check = false;
     }
 
-    /// Help ▸ Check for updates: ask for the latest release. The result dialog opens while the
-    /// updater's status is not idle ([`Self::update_logic`]).
-    pub fn check_for_updates(&mut self) {
-        #[cfg(not(target_arch = "wasm32"))]
-        self.updater.check_now();
-        #[cfg(target_arch = "wasm32")]
-        self.open_url(RELEASES_PAGE);
-    }
+    /// Help ▸ Check for updates. Removed from the Help menu: Broche PDF never phones the
+    /// upstream PdfCraft project, so a check has nothing to ask. Kept as a no-op for the
+    /// command registry.
+    pub fn check_for_updates(&mut self) {}
 
     /// One frame of the update flow, before the dialog host runs: starts the checks, drives the
     /// startup prompt, shows the result of a check and carries out what they ask for.
