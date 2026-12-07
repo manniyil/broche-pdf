@@ -466,7 +466,6 @@ pub const COMMANDS: &[CommandSpec] = &[
     c("prepress.hairlines", "Fix hairlines…", None, None, Modification, "minus"),
     c("page.properties", "Page properties…", PAGES, None, Modification, "info"),
     c("help.shortcuts", "Keyboard shortcuts", HELP, None, Nothing, "circle-help"),
-    c("help.discord", "Based on PdfCraft (upstream source)", HELP, None, Nothing, "code-xml"),
     c("help.about", "About Broche PDF", HELP, None, Nothing, "info"),
 ];
 
